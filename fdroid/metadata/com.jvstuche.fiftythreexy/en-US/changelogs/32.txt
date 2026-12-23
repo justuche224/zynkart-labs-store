@@ -1,0 +1,4 @@
+New Material 3 Expressive design, with a floating navigation bar and a redesigned seekbar.
+Choose System, Light or Dark in Settings, with an optional true-black theme for OLED screens.
+Thumbnails now open smoothly into the player, and Android's predictive back gesture works.
+Plus fixes to episode thumbnails and pop-up sheets.

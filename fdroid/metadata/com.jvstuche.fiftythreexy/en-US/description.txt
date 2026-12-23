@@ -1,0 +1,11 @@
+A video player for the files already on your phone.
+
+53XY finds your videos and groups episodes by show and season, even when the file names are messy. Pick up where you left off, search, make playlists, and hide clips or folders you don't want to see.
+
+Swipe for brightness and volume, double-tap to seek, hold for 2x speed, pinch to zoom, and drag to preview any point. Keep listening in the background or use picture-in-picture.
+
+Reads subtitles inside the video as well as .srt, .vtt and .ass files, and lets you fix their timing.
+
+Save a Moment to keep the exact frame on screen with its subtitle line, then jump back to it later.
+
+On first use, 53XY asks for access to your videos. All-files access lets it find subtitle files and keep your Moments if you reinstall.

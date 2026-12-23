@@ -1,5 +1,5 @@
 // Zynkart Labs site + F-Droid repo: a static-assets Worker (Cloudflare's successor to Pages).
-// worker.js only handles /fdroid/* paths; everything else is served straight from ./dist.
+// worker.js only handles /fdroid/* paths (see there); everything else is served straight from ./dist.
 // Deployed by scripts/publish.sh; ./dist is assembled by that script.
 {
   "name": "zynkart-labs",

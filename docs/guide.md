@@ -9,7 +9,7 @@ Sending people the APK file doesn't work for every app. When they open it from a
 Installs through an app store get through. So people install our apps with [F-Droid](https://f-droid.org), a free app store, from our own source:
 
 - **Zynkart Labs source (repo):** https://labs.zynkart.app/fdroid/repo
-- **Install pages to share:** https://labs.zynkart.app/rewind/ and https://labs.zynkart.app/docs/
+- **Install pages to share:** https://labs.zynkart.app/rewind/, https://labs.zynkart.app/docs/ and https://labs.zynkart.app/player/
 - **Apps page:** https://labs.zynkart.app
 
 We use the official F-Droid app and host only our own repo. A rebranded store app would be a new unknown installer, which Play Protect distrusts. Apps in our repo don't need to be open source; only F-Droid's main catalog requires that.
@@ -35,10 +35,18 @@ Each deploy replaces the whole site, so the script always publishes every app to
 
 - an app in `apps.conf` has no APK in `fdroid/repo/`, because deploying would take that app offline
 - the versionCode is already published with a different APK, so a forgotten bump fails safely
+- a file listed in the signed index is missing or changed, or a file is too big for Cloudflare
+
+### 53XY Video Player
+
+It's built with Expo (EAS), which holds its signing key, so nothing is built here. Make its GitHub release first, following [its release guide](https://github.com/justuche224/53XY-Video-Player/blob/main/docs/releasing.md). Then write the note in `fdroid/metadata/com.jvstuche.fiftythreexy/en-US/changelogs/<versionCode>.txt` (the versionCode is the build number, such as 32), run `scripts/publish.sh player`, and commit, including `fdroid/downloads.json`.
+
+- **The APK stays on GitHub.** It's over Cloudflare's 25 MiB file limit, so `worker.js` streams it from the GitHub release listed in `fdroid/downloads.json`. Don't delete or replace a release listed there: F-Droid downloads would fail.
+- **Only the universal APK is listed.** F-Droid's tools don't allow two APKs with the same versionCode, and the per-phone builds share one. Listing the smaller ones needs a different versionCode for each.
 
 | Command | Does |
 |---|---|
-| `scripts/publish.sh <app> --no-build` | Publishes the release APK already in the app's `app/build/` without rebuilding. |
+| `scripts/publish.sh <app> --no-build` | Publishes the release APK already in the app's `app/build/` without rebuilding. No effect on `player`. |
 | `scripts/publish.sh --site-only` | Redeploys the web pages only. Reuses the signed repo on this Mac, and refuses if it isn't there. |
 | `--dry-run` (with any of the above) | Builds everything into `dist/` without deploying. |
 
@@ -54,8 +62,8 @@ Each deploy replaces the whole site, so the script always publishes every app to
 
 ## Adding an app
 
-1. Give its project a `scripts/release.sh apk` that builds a signed release APK, with its own signing key.
-2. Add a line to `apps.conf`.
+1. Give its project a `scripts/release.sh apk` that builds a signed release APK, with its own signing key. If the APK is over 25 MiB or built elsewhere, put it in a GitHub release instead.
+2. Add a line to `apps.conf`, which explains both kinds.
 3. Add its listing: `fdroid/metadata/<app id>.yml` and `fdroid/metadata/<app id>/en-US/`, including `icon.png`.
 4. Add its install page at `site/<app>/index.html` (copy an existing one) and a link on `site/index.html`.
 5. Run `scripts/publish.sh <app> --dry-run`, check `dist/`, then run it without `--dry-run`.
@@ -66,7 +74,7 @@ Each deploy replaces the whole site, so the script always publishes every app to
 The site and repo are a Cloudflare Worker named `zynkart-labs`, serving static files, on the custom domain `labs.zynkart.app`. It lives in the Cloudflare account that owns the `zynkart.app` zone. Config: `wrangler.jsonc`.
 
 - **Why a Worker, not Pages:** Cloudflare has folded Pages into Workers, and its Pages deploy command no longer works on its own. A static-assets Worker is the replacement, also free, and Wrangler can attach the custom domain and create its DNS record itself.
-- **Why `worker.js` exists:** F-Droid names icon files like `icon_<base64>=.png`. Cloudflare redirects paths containing `=` to `%3D`, and F-Droid doesn't follow that redirect, so app icons showed as placeholders. The Worker serves `/fdroid/*` directly; everything else is plain static files.
+- **Why `worker.js` exists:** F-Droid names icon files like `icon_<base64>=.png`. Cloudflare redirects paths containing `=` to `%3D`, and F-Droid doesn't follow that redirect, so app icons showed as placeholders. The Worker serves `/fdroid/*` directly; everything else is plain static files. It also streams APKs that are too big for Cloudflare from GitHub.
 - **DNS:** `zynkart.app` has a wildcard record pointing at the main Zynkart server. `labs` has its own record, created by Wrangler, that points at the Worker. Every other subdomain is unaffected.
 - `site/_headers` makes F-Droid's index files always revalidate.
 
@@ -79,6 +87,7 @@ Back up the file **and** its password for each key, somewhere other than this Ma
 | F-Droid repo | `~/keys/zynkart-fdroid-repo.jks` | `zynkart-fdroid-repo` | `zynkart-labs` | The repo fingerprint changes: every user must remove and re-add the source, and the install pages' links stop matching. |
 | Rewind | `~/keys/rewind-upload.jks` | `rewind-upload-keystore` | `upload` | No more updates to Rewind; users would have to uninstall and lose their data to get a new build. |
 | 53XY Docs | `~/keys/docs-upload.jks` | `docs-upload-keystore` | `upload` | The same, for 53XY Docs. |
+| 53XY Video Player | Held by Expo | Held by Expo | | The same, for 53XY Video Player. To keep your own copy, run `eas credentials` in its project and download the Android keystore. |
 
 - **Repo fingerprint (public):** `8849368F96DF6FD630A55388B8393EFAA1C746E7D2D5610BEB4B0DC9B9738EC6`. A restored repo key must produce this same fingerprint.
 - **Show a password** in Terminal (not in shared logs or chats): `security find-generic-password -s <service> -w`.
@@ -109,6 +118,7 @@ Back up the file **and** its password for each key, somewhere other than this Ma
    mkdir -p fdroid/repo
    curl -f -o fdroid/repo/com.zynkart.rewind_1.apk https://labs.zynkart.app/fdroid/repo/com.zynkart.rewind_1.apk
    curl -f -o fdroid/repo/com.zynkart.docs_1.apk https://labs.zynkart.app/fdroid/repo/com.zynkart.docs_1.apk
+   curl -f -o fdroid/repo/com.jvstuche.fiftythreexy_32.apk https://labs.zynkart.app/fdroid/repo/com.jvstuche.fiftythreexy_32.apk
    ```
    Then do a full publish once before using `--site-only`.
 
