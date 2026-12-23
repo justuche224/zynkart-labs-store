@@ -7,3 +7,4 @@ Name: Rewind
 AutoName: Rewind
 Builds:
   - versionCode: 1
+  - versionCode: 2

@@ -1,1 +1,1 @@
-Rewind now shows as 'Replay' in Android's system settings and notifications. New: an optional disguise as a puzzle game, in Settings.
+Rewind now shows as 'Replay' in Android's system settings and notifications. New: an optional disguise as a puzzle game, in Settings. Fixed: messages sent in quick succession are no longer marked as edits.
