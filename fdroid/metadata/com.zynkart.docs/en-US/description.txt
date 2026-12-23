@@ -1,0 +1,9 @@
+One reader for the files on your phone.
+
+53XY Docs opens PDF, Word, Excel, PowerPoint and OpenDocument files, EPUB books, Markdown, HTML, JSON and other data files, source code and logs.
+
+Highlight, bookmark and add notes. Search inside a document or across your whole library. Listen with read aloud. Organise with favorites, tags and collections.
+
+Everything stays on this phone. The app has no internet permission, so it can't send your documents anywhere. No accounts.
+
+You choose which files and folders 53XY Docs can open.

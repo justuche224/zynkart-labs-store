@@ -1,0 +1,17 @@
+.DS_Store
+.env
+
+# Keys never belong here
+*.jks
+*.keystore
+*.p12
+
+# Built by scripts/publish.sh
+/fdroid/repo/
+/fdroid/archive/
+/fdroid/tmp/
+/fdroid/srclibs/
+/fdroid/.fdroid*
+/dist/
+.wrangler/
+node_modules/
