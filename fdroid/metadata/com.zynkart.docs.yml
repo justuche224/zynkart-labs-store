@@ -5,3 +5,5 @@ AuthorName: Zynkart
 WebSite: https://labs.zynkart.app/docs
 Name: 53XY Docs
 AutoName: 53XY Docs
+Builds:
+  - versionCode: 1

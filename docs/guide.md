@@ -29,13 +29,14 @@ Updates arrive through F-Droid after that. Adding the source once covers every a
 1. In the app's project, on an up-to-date `main`: raise `versionCode` in `app/build.gradle.kts` (F-Droid only offers higher ones) and set `versionName`.
 2. Here: write the "what's new" note in `fdroid/metadata/<app id>/en-US/changelogs/<versionCode>.txt`.
 3. Here: run `scripts/publish.sh <app>`. It builds the signed release in the app's project, adds it to the repo, signs the repo index and deploys the site.
-4. Commit both: the version bump in the app's project, the note here.
+4. Commit both: the version bump in the app's project; here, the note and the `Builds:` line the script added to `fdroid/metadata/<app id>.yml`. F-Droid's tools need that line to show the note, and `Builds:` has to stay last in the file.
 
 Each deploy replaces the whole site, so the script always publishes every app together. It stops if:
 
 - an app in `apps.conf` has no APK in `fdroid/repo/`, because deploying would take that app offline
 - the versionCode is already published with a different APK, so a forgotten bump fails safely
 - a file listed in the signed index is missing or changed, or a file is too big for Cloudflare
+- a "what's new" note for a published version didn't make it into the index
 
 ### 53XY Video Player
 

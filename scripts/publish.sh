@@ -109,10 +109,39 @@ if (( ! SITE_ONLY )); then
   # fdroidserver keeps icon_<hash>=.png as a hard link to icon.png. If the folder was ever copied the link is
   # broken, and it would delete that file while still listing it. Drop such copies so it links them afresh.
   find "$FD/repo" -type f -name 'icon_*' -links 1 -delete
+  # fdroidserver only puts a "what's new" note in index-v2 if the version is under Builds: in the app's .yml.
+  # Add the ones that are missing. Builds: has to stay the last key in the file.
+  "$VENV/bin/python" - "$FD" <<'PY'
+import glob, os, re, sys
+fd = sys.argv[1]
+for apk in sorted(glob.glob(f"{fd}/repo/*.apk"), key=lambda p: int(p[:-4].rsplit("_", 1)[1])):
+    app, code = os.path.basename(apk)[:-4].rsplit("_", 1)
+    listing = f"{fd}/metadata/{app}.yml"
+    if not (os.path.isfile(listing) and glob.glob(f"{fd}/metadata/{app}/*/changelogs/{code}.txt")): continue
+    with open(listing) as f: text = f.read().rstrip("\n") + "\n"
+    if re.search(rf"^  - versionCode: {code}$", text, re.M): continue
+    if not re.search(r"^Builds:$", text, re.M): text += "Builds:\n"
+    with open(listing, "w") as f: f.write(text + f"  - versionCode: {code}\n")
+PY
   FDROID_KEYSTORE_PASS="$(security find-generic-password -s zynkart-fdroid-repo -w)"
   export FDROID_KEYSTORE_PASS
   (cd "$FD" && "$VENV/bin/fdroid" update --pretty)
   unset FDROID_KEYSTORE_PASS
+
+  # Every "what's new" note for a published version must have reached the index.
+  "$VENV/bin/python" - "$FD" <<'PY'
+import glob, json, os, sys
+fd = sys.argv[1]
+with open(f"{fd}/repo/index-v2.json") as f: packages = json.load(f)["packages"]
+missing = [
+    note
+    for app, package in packages.items()
+    for version in package["versions"].values()
+    for note in glob.glob(f"{fd}/metadata/{app}/*/changelogs/{version['manifest']['versionCode']}.txt")
+    if os.path.getsize(note) and note.split(os.sep)[-3] not in version.get("whatsNew", {})
+]
+if missing: sys.exit("These notes didn't reach the F-Droid index, not publishing:\n  " + "\n  ".join(missing))
+PY
 fi
 # --site-only reuses the signed repo from the last publish; going ahead without it would take the repo offline.
 [[ -f $FD/repo/entry.jar && -f $FD/repo/index-v2.json ]] || {
