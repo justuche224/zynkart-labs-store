@@ -56,17 +56,24 @@ It's built with Expo (EAS), which holds its signing key, so nothing is built her
 | What | Where |
 |---|---|
 | An app's F-Droid summary, description, icon | `fdroid/metadata/<app id>/en-US/` |
+| An app's F-Droid screenshots and banner | `phoneScreenshots/1.png`, `2.png`… (shown in that order) and `featureGraphic.png` (1024x500), in the same folder |
 | Category, author, website | `fdroid/metadata/<app id>.yml` |
 | Repo name, description, icon | `fdroid/config.yml`, `fdroid/repo-icon.png` |
 | labs.zynkart.app home page | `site/index.html` |
 | Install pages | `site/<app>/index.html` (`__FINGERPRINT__` is filled in by the script, which also adds `icon.png` and `repo-qr.png`) |
+| Screenshots on the web pages | `site/<app>/shots/` (WebP in two sizes each, named by width; `close-*` are the close-ups) |
+| Look of every page | `site/assets/store.css`. Each page's `<body data-app="...">` picks its colours and typeface |
+
+**F-Droid listing changes need a normal publish**, such as `scripts/publish.sh docs --no-build`. That rebuilds and signs the index for every app. `--site-only` doesn't, so F-Droid wouldn't see them.
+
+Screenshots use invented chats, files and videos. Never publish one showing real messages, contacts or file names.
 
 ## Adding an app
 
 1. Give its project a `scripts/release.sh apk` that builds a signed release APK, with its own signing key. If the APK is over 25 MiB or built elsewhere, put it in a GitHub release instead.
 2. Add a line to `apps.conf`, which explains both kinds.
 3. Add its listing: `fdroid/metadata/<app id>.yml` and `fdroid/metadata/<app id>/en-US/`, including `icon.png`.
-4. Add its install page at `site/<app>/index.html` (copy an existing one) and a link on `site/index.html`.
+4. Add its install page at `site/<app>/index.html` (copy an existing one), its colours in `site/assets/store.css`, and a panel on `site/index.html`.
 5. Run `scripts/publish.sh <app> --dry-run`, check `dist/`, then run it without `--dry-run`.
 6. Add its key to the table below, and back the key up.
 

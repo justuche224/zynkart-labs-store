@@ -4,39 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zynkart Labs</title>
-<meta name="description" content="Apps built by Zynkart.">
-<meta name="theme-color" content="#0b0b0e">
-<style>
-  :root { --bg:#0b0b0e; --card:#141418; --line:#282833; --text:#f2f4f8; --muted:#a3a7b3; --accent:#4fd8d0; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:560px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:32px; margin:0; }
-  p { color:var(--muted); margin:6px 0 28px; }
-  a.app { display:flex; gap:16px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; color:inherit; text-decoration:none; }
-  a.app + a.app { margin-top:12px; }
-  a.app:hover { border-color:var(--accent); }
-  a.app img { width:56px; height:56px; border-radius:14px; flex:none; }
-  a.app strong { display:block; font-size:17px; }
-  a.app span { color:var(--muted); font-size:15px; }
-</style>
+<meta name="description" content="Android apps for what’s already on your phone: Rewind, 53XY Docs and 53XY Video Player.">
+<meta name="theme-color" content="#f3f4fc">
+<link rel="icon" href="/rewind/icon.png">
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/store.css">
 </head>
-<body>
+<body data-app="home">
+<header class="top wrap"><span>Zynkart Labs</span></header>
 <main>
-  <h1>Zynkart Labs</h1>
-  <p>Apps built by Zynkart.</p>
-  <a class="app" href="/rewind/">
-    <img src="/rewind/icon.png" alt="">
-    <div><strong>Rewind</strong><span>See messages people deleted or edited. Android.</span></div>
-  </a>
-  <a class="app" href="/docs/">
-    <img src="/docs/icon.png" alt="">
-    <div><strong>53XY Docs</strong><span>Read PDFs, Office files, books and code offline. Android.</span></div>
-  </a>
-  <a class="app" href="/player/">
-    <img src="/player/icon.png" alt="">
-    <div><strong>53XY Video Player</strong><span>Watch the videos on your phone, grouped by show. Android.</span></div>
-  </a>
+  <div class="home-intro wrap"><h1>Android apps for what’s already on your phone.</h1></div>
+  <section class="panel" data-app="rewind">
+    <div class="wrap big">
+      <div class="copy">
+        <p class="app"><img src="/rewind/icon.png" width="56" height="56" alt="">Rewind</p>
+        <h2>See messages people deleted or edited.</h2>
+        <p class="lead">It keeps a private copy of your chat notifications, on your phone and nowhere else.</p>
+        <p class="go"><a class="btn" href="/rewind/">See Rewind</a></p>
+      </div>
+      <div class="stage">
+        <div class="unsent" aria-hidden="true">
+        <p class="gone">This message was deleted</p>
+        <p class="back"><b>Deleted by Maya</b>I GOT THE JOB!! I start in January 🎉</p>
+      </div>
+        <div class="phone"><img data-shot src="/rewind/shots/deleted-720.webp" srcset="/rewind/shots/deleted-400.webp 400w, /rewind/shots/deleted-720.webp 720w" sizes="(min-width:56rem) 20.5rem, clamp(13.5rem, 64vw, 20.5rem)" width="1080" height="2340" alt="A chat in Rewind where two deleted messages are still readable" fetchpriority="high"></div>
+      </div>
+    </div>
+  </section>
+  <div class="duo">
+    <section class="panel half docs" data-app="docs">
+      <div class="copy">
+        <p class="app"><img src="/docs/icon.png" width="56" height="56" alt="">53XY Docs</p>
+        <h2>Read PDFs, Office files, books and code offline.</h2>
+        <p class="lead">It has no internet permission, so your documents stay with you.</p>
+        <p class="go"><a class="btn" href="/docs/">See 53XY Docs</a></p>
+      </div>
+      <div class="stage">
+        <svg class="shapes" viewBox="0 0 640 640" aria-hidden="true">
+        <path fill="#feb4a8" d="M190.0 16.0L198.5 17.7L206.5 22.6L213.8 29.7L220.3 37.5L226.3 44.7L232.2 50.0L238.8 52.9L246.4 53.3L255.2 52.0L265.0 50.1L275.2 48.9L284.8 49.5L293.1 52.7L299.3 58.6L303.1 66.9L304.7 76.7L304.9 87.0L304.7 96.7L305.3 105.1L307.8 112.0L312.5 117.6L319.5 122.3L328.0 127.0L336.8 132.3L344.5 138.6L349.7 146.0L351.8 154.4L350.4 163.1L346.1 171.8L340.0 180.0L333.4 187.5L327.9 194.5L324.5 201.3L323.7 208.4L325.3 216.3L328.5 225.0L332.1 234.5L334.5 244.4L334.8 253.8L332.0 262.0L326.3 268.5L318.0 273.0L308.3 275.8L298.3 277.5L289.1 279.1L281.5 281.6L275.7 285.8L271.5 292.2L268.2 300.5L265.0 309.9L261.0 319.3L255.6 327.4L248.7 332.9L240.5 335.3L231.4 334.5L222.1 331.0L213.1 326.0L204.8 321.0L197.2 317.3L190.0 316.0L182.8 317.3L175.2 321.0L166.9 326.0L157.9 331.0L148.6 334.5L139.5 335.3L131.3 332.9L124.4 327.4L119.0 319.3L115.0 309.9L111.8 300.5L108.5 292.2L104.3 285.8L98.5 281.6L90.9 279.1L81.7 277.5L71.7 275.8L62.0 273.0L53.7 268.5L48.0 262.0L45.2 253.8L45.5 244.4L47.9 234.5L51.5 225.0L54.7 216.3L56.3 208.4L55.5 201.3L52.1 194.5L46.6 187.5L40.0 180.0L33.9 171.8L29.6 163.1L28.2 154.4L30.3 146.0L35.5 138.6L43.2 132.3L52.0 127.0L60.5 122.3L67.5 117.6L72.2 112.0L74.7 105.1L75.3 96.7L75.1 87.0L75.3 76.7L76.9 66.9L80.7 58.6L86.9 52.7L95.2 49.5L104.8 48.9L115.0 50.1L124.8 52.0L133.6 53.3L141.2 52.9L147.8 50.0L153.7 44.7L159.7 37.5L166.2 29.7L173.5 22.6L181.5 17.7Z"/>
+        <path fill="#e3cbff" d="M390 420V210a115 115 0 0 1 230 0v190a20 20 0 0 1-20 20z"/>
+        <path fill="#cfe5ff" d="M40 370a30 30 0 0 1 30-30h270l70 70v170a30 30 0 0 1-30 30H70a30 30 0 0 1-30-30z"/><path fill="#6fb2dc" d="M340 340l70 70h-50a20 20 0 0 1-20-20z"/>
+      </svg>
+        <div class="phone"><img data-shot src="/docs/shots/library-720.webp" srcset="/docs/shots/library-400.webp 400w, /docs/shots/library-720.webp 720w" sizes="(min-width:56rem) 20.5rem, clamp(13.5rem, 64vw, 20.5rem)" width="1080" height="2340" alt="The 53XY Docs library with a book, a PDF, a spreadsheet and a letter" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="panel half player" data-app="player">
+      <div class="copy">
+        <p class="app"><img src="/player/icon.png" width="56" height="56" alt="">53XY Video Player</p>
+        <h2>Watch the videos on your phone, grouped by show.</h2>
+        <p class="lead">It’s free and open source, and it remembers where you stopped.</p>
+        <p class="go"><a class="btn" href="/player/">See 53XY Video Player</a></p>
+      </div>
+      <div class="stage">
+        <div class="rings"></div>
+        <div class="phone wide"><img data-shot src="/player/shots/player-1600.webp" srcset="/player/shots/player-800.webp 800w, /player/shots/player-1600.webp 1600w" sizes="46rem" width="2340" height="1080" alt="An episode playing full screen in 53XY Video Player" loading="lazy"></div>
+      </div>
+    </section>
+  </div>
 </main>
+<footer class="wrap"><p>Apps built by Zynkart. All three install through <span class="nb">F-Droid</span>, a free app store.</p></footer>
 </body>
 </html>
