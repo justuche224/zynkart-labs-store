@@ -66,6 +66,8 @@ It's built with Expo (EAS), which holds its signing key, so nothing is built her
 
 **F-Droid listing changes need a normal publish**, such as `scripts/publish.sh docs --no-build`. That rebuilds and signs the index for every app. `--site-only` doesn't, so F-Droid wouldn't see them.
 
+**Banners:** F-Droid puts its back arrow over the top left and its menu over the top right, fades the lower half, and shows the app's icon and name right below. Leave the icon and name out, and keep the text between about 200 and 320 px from the top.
+
 Screenshots use invented chats, files and videos. Never publish one showing real messages, contacts or file names.
 
 ## Adding an app
